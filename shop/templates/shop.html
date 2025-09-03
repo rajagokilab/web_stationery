@@ -56,13 +56,11 @@
                 {% for product in products %}
                 <div class="col-12 col-md-4 d-flex">
                     <div class="card flex-fill shadow-sm rounded-4" style="background-color:#78b2f9;">
-                        
                         {% if product.image %}
-    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-{% else %}
-    <img src="{% static 'images/9.png' %}" alt="No image">
-{% endif %}
-                        
+                        <a href="{% url 'product_detail' product.id %}">
+                            <img src="{{ product.image.url }}" class="card-img-top rounded-xl" alt="{{ product.name }}">
+                        </a>
+                        {% endif %}
                         <div class="card-body text-center text-dark">
                             <a href="{% url 'product_detail' product.id %}" class="text-dark text-decoration-none">
                                 <h5 class="card-title mb-1">{{ product.name }}</h5>

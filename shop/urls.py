@@ -1,5 +1,10 @@
 from django.urls import path
 from . import views
+from django.contrib import admin
+from django.urls import path,include
+from shop import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -9,12 +14,12 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('paper/', views.paper, name='paper'),
     path('pens/', views.pens, name='pens'),
-     path('school/', views.school, name='school'),
-      path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
+    path('school/', views.school, name='school'),
+    path('add-to-cart/<int:product_id>/', views.add_to_cart, name='add_to_cart'),
     path('cart/', views.cart, name='cart'),
     path('cart/update/<int:product_id>/<str:action>/', views.update_cart, name='update_cart'),
     path('cart/remove/<int:product_id>/', views.remove_from_cart, name='remove_from_cart'),
-      path("api/register/", views.register_user, name="register"),
+    path("api/register/", views.register_user, name="register"),
     path("api/login/", views.login_user, name="login"),
     path("api/logout/", views.logout_user, name="logout"),
     path('auth/', views.auth_view, name='auth'),
@@ -27,3 +32,8 @@ urlpatterns = [
 # path("search/", views.search_products, name="search_products"),
 path("search/", views.search_redirect, name="search_redirect"),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    
